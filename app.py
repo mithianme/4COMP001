@@ -97,7 +97,35 @@ def show_add_spending(username):
 
 
 def show_my_spending(username):
-    st.write("My spending page: coming soon.")
+    """A list of everything the student has spent, with a total and a way to delete a mistake."""
+    st.subheader("My spending")
+    user = storage.get_user(username)
+    spending = user["spending"]
+    if len(spending) == 0:
+        st.info("Nothing here yet. Choose Add spending on the left.")
+        return
+
+    rows = []
+    labels = []
+    for entry in reversed(spending):  
+        amount = budget.money(entry["amount"])
+        rows.append({"Date": entry["date"], "Category": entry["category"], "Amount": amount, "Note": entry["note"]})
+        labels.append(f"{entry['id']}: {entry['date']}  {entry['category']}  {amount}")
+    st.dataframe(rows, hide_index=True)
+    st.write(f"Total: **{budget.money(budget.total(spending))}**")
+
+    with st.form("delete_form"):
+        st.write("Made a mistake? Delete an entry.")
+        chosen = st.selectbox("Entry to delete", labels, index=None, placeholder="Choose an entry")
+        sure = st.checkbox("Yes, I want to delete it")
+        pressed = st.form_submit_button("Delete")
+    if pressed:
+        if chosen is None or not sure:
+            st.error("Please choose an entry and tick the box.")
+        else:
+            entry_id = int(chosen.split(":")[0])  
+            storage.delete_spending(username, entry_id)
+            st.rerun()
 
 
 def show_weekly_budget(username):
