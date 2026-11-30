@@ -106,6 +106,6 @@ These checks were run on 30th November in the browser.
 | 5 | Choose an entry but don't tick the box, then press Delete | Red message, and nothing is deleted | Pass: "Please choose an entry and tick the box." |
 | 6 | Choose the £4.50 Food, tick the box and press Delete | It disappears and the total goes down | Pass: 1 row left, "Total: £12.00" |
 
-Screenshot: `screenshots/card-21-my-spendin.png`
+Screenshot: `screenshots/card-21-my-spending.png`
 
 Ruff (`python -m ruff check`): all checks passed. pytest: all 25 tests passed.

@@ -24,7 +24,7 @@ def read_money(text):
         amount = round(float(text), 2)
     except ValueError:
         return None
-    if not math.isfinite(amount):  
+    if not math.isfinite(amount):  # refuses "nan" and "inf", which float() turns into numbers
         return None
     return amount
 
@@ -50,8 +50,9 @@ def check_spending(amount_text, category, spent_on, today):
         problems.append("The date cannot be in the future.")
     return problems
 
+
 def clean_username(username):
-    """This tidies the username, removes spaces at the ends and use small letters."""
+    """This tidies the username: it removes spaces at the ends and uses small letters."""
     return username.strip().lower()
 
 
@@ -71,7 +72,7 @@ def check_new_account(username, password, password_again, taken_usernames):
 
 
 def hash_password(password):
-    """Srambling password with SHA-256, so the real password is never saved anywhere."""
+    """Scrambles the password with SHA-256, so the real password is never saved anywhere."""
     return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 
