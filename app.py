@@ -107,10 +107,11 @@ def show_my_spending(username):
 
     rows = []
     labels = []
-    for entry in reversed(spending):  
+    for entry in reversed(spending):  # newest first
         amount = budget.money(entry["amount"])
-        rows.append({"Date": entry["date"], "Category": entry["category"], "Amount": amount, "Note": entry["note"]})
-        labels.append(f"{entry['id']}: {entry['date']}  {entry['category']}  {amount}")
+        day = date.fromisoformat(entry["date"]).strftime("%d/%m/%Y")  # shown the same way as the Add spending form
+        rows.append({"Date": day, "Category": entry["category"], "Amount": amount, "Note": entry["note"]})
+        labels.append(f"{entry['id']}: {day}  {entry['category']}  {amount}")
     st.dataframe(rows, hide_index=True)
     st.write(f"Total: **{budget.money(budget.total(spending))}**")
 
@@ -123,7 +124,7 @@ def show_my_spending(username):
         if chosen is None or not sure:
             st.error("Please choose an entry and tick the box.")
         else:
-            entry_id = int(chosen.split(":")[0])  
+            entry_id = int(chosen.split(":")[0])  # the label starts with the entry's id
             storage.delete_spending(username, entry_id)
             st.rerun()
 

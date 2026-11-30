@@ -65,7 +65,7 @@ These checks were run on 27th November with Streamlit's test tool
 | 2 | Ruff after card 15, part 1 | No problems | Ruff said `status` was worked out but never used (F841). That showed the coloured message was missing from the This week page. Added the message and the bar chart in commit 9e0d48f, then Ruff passed |
 | 3 | This week with £12.50 spent this Monday and £99 spent last Sunday | Only this week's spending counts | Pass: "Spent this week" shows £12.50 |
 | 4 | This week with no budget set | Blue message | Pass: "You have not set a weekly budget yet. Choose Weekly budget on the left." |
-| 5 | This week with £12.50 spent out of £60 | Green message, and £47.50 left | Pass: "You are within your budget. Nice one!" |
+| 5 | This week with £12.50 spent out of £60 | Green message, and £47.50 left | Pass: "You are within your budget." |
 | 6 | This week with £16.50 spent out of £20 (82%) | Orange message | Pass: "You have used 80% or more of your budget. Go carefully until Monday." |
 | 7 | This week with £26.50 spent out of £20 | Red message saying how much over, and £0.00 left (never below zero) | Pass: "You are £6.50 over your budget this week." and "Left to spend" shows £0.00 |
 | 8 | This week after adding £4.50 for Food | The bar chart shows under "Where your money went this week" | Pass |
@@ -92,3 +92,20 @@ Checked in the browser on the live link on 27th November
 Screenshot: `screenshots/card-19-live-check.png` (check 2)
 
 The live app saves its data in a file on Streamlit's server, which is wiped when the app restarts or is updated. We'll write about this as a limitation in the report.
+
+## Card 21: My spending page with delete (30th November 2026)
+
+These checks were run on 30th November in the browser.
+
+| # | What I checked | What should happen | Result |
+|---|---|---|---|
+| 1 | My spending for a new account with no spending | A message instead of an empty table | Pass: "Nothing here yet. Choose Add spending on the left." |
+| 2 | Add £4.50 for Food and £12 for Transport, then open My spending | Both are listed, newest first, with the total | Pass: 2 rows, "Total: £16.50" |
+| 3 | The dates in the list | Shown as day/month/year, like the Add spending form | Pass: "30/11/2026" |
+| 4 | Press Delete without choosing anything | Red message | Pass: "Please choose an entry and tick the box." |
+| 5 | Choose an entry but don't tick the box, then press Delete | Red message, and nothing is deleted | Pass: "Please choose an entry and tick the box." |
+| 6 | Choose the £4.50 Food, tick the box and press Delete | It disappears and the total goes down | Pass: 1 row left, "Total: £12.00" |
+
+Screenshot: `screenshots/card-21-my-spendin.png`
+
+Ruff (`python -m ruff check`): all checks passed. pytest: all 25 tests passed.

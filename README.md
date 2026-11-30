@@ -23,7 +23,7 @@ The live app saves its data in a file on Streamlit's server. That file gets wipe
   - Green: you're within your budget.
   - Orange: you've used 80% or more of your budget.
   - Red: you're over your budget, and by how much.
-- **My spending:** everything you've spent, with an option to delete a mistake (coming in Sprint 2).
+- **My spending:** everything you've spent, newest first, with the total and an option to delete a mistake.
 
 ## What you need
 
@@ -55,7 +55,8 @@ The live app saves its data in a file on Streamlit's server. That file gets wipe
 2. On the left, choose **Weekly budget** and type how much you want to spend each week, for example `60`.
 3. Each time you spend money, choose **Add spending**, type the amount (`4.50` or `£4.50`), choose a category and press **Add spending**.
 4. **This week** shows how much you have left and where your money went.
-5. Press **Log out** on the left when you're done.
+5. **My spending** lists everything. To delete a mistake, choose it, tick the box and press **Delete**.
+6. Press **Log out** on the left when you're done.
 
 ## How to run the tests and the code checks
 
