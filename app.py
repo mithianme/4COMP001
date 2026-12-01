@@ -95,6 +95,12 @@ def show_add_spending(username):
             storage.add_spending(username, amount, category, spent_on, note)
             st.success(f"Added {budget.money(amount)} for {category}.")
 
+            user = storage.get_user(username)
+            spent = budget.total(budget.spending_this_week(user["spending"], date.today()))
+            if budget.budget_status(spent, user["weekly_budget"]) == "over":
+                over_by = budget.money(spent - user["weekly_budget"])
+                st.error(f"Watch out: you are now {over_by} over your weekly budget.")
+
 
 def show_my_spending(username):
     """A list of everything the student has spent, with a total and a way to delete a mistake."""
