@@ -70,3 +70,55 @@
 - Nothing for now. The work and teamwork are going well.
 
 **Next meeting:** Thursday 3 December 2026
+
+## Meeting 2: Thursday 3 December 2026
+
+**Who came:** Hena, Glenn, Maite, Oliver and Archie
+
+**Who didn't come, and why:** Vlad, because he is out of the country.
+
+**Notes written by:** Hena
+
+### What everyone has done since the last meeting
+
+| Person | What they've done |
+|---|---|
+| Hena | Started the report. Added the Trello screenshot to GitHub, moved the cards over on Trello, wrote the meeting notes and added to the requirements. |
+| Glenn | Compared other budgeting apps with ours: what they do differently, what they do better and where ours is better. Started writing the report. |
+| Maite | Made the use case diagram and then a second version of it, and made version 3 of the screen designs. Started comparing the screen designs with the real app, and started writing the report. |
+| Oliver | Made the Add spending, This week and Weekly budget pages and put the app online. Wrote the README, did the code review with Ruff and fixed bugs with Archie. Started the report. |
+| Archie | Wrote the automated tests for the saving and loading of data and for the app's sums. Made the manual test plan for Vlad, took screenshots of the tests and went through the bugs. |
+| Vlad | Started the manual tests. |
+
+### What we decided
+
+1. Work on the presentation.
+2. Focus on the reports.
+
+### Problems or worries
+
+- **Maite:** had technical difficulties.
+
+### What went well
+
+- Tasks were done on time
+- Great communication
+- Most of the team came to the meeting
+- Good teamwork
+
+### What didn't go well
+
+- Great communication
+- Most of the team came to the meeting
+- Good teamwork
+
+### What didn't go well
+
+- We ran into bugs in the app. They are all fixed now and listed in the code review.
+- Finding reliable sources for the research was hard.
+
+### What we'll change next sprint
+
+- Nothing. The plan is to get the report finished.
+
+**Next meeting:** Thursday 10 December 2026
