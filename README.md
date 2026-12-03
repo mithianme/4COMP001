@@ -100,3 +100,4 @@ The data is kept in `budget_data.json`, which is made the first time someone cre
 | Lead Coder | Oliver Peploe |
 | Tester | Archie Gardner |
 | Manual Tester | Vlad Diaconescu |
+| Code Quality and Security Reviewer | Nikol Petrakieva |
