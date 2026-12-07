@@ -1,0 +1,114 @@
+How does the application protect students? 
+
+The application provides basic account protection by asking users to create a password containing at least 8 characters when registering and a username. However, this is a low security measure because it does not appear to require numbers, special characters or any other additional password requirements. This means users could potentially create simple passwords that are easier to guess, putting their accounts and personal financial information at risk. 
+
+Security weaknesses 
+
+Weak password security 
+
+The application only requires passwords to be 8 characters long. It does not appear to have any additional requirements which can prevent the user from choosing commonly used or easily guessed passwords. This could make it easier for the attacker to gain unauthorised access to the students accounts and financial information.  
+
+ 
+
+No password reset or recovery option 
+
+There is no option for users to change their password or recover their account if they forget their login details. This is a weakness because students could lose access to their accounts. 
+
+ 
+
+No account setting 
+
+The application does not provide an account settings section where users can manage their security details or delete their account. This stops students from taking control over their accounts because they cannot easily change their passwords; manage their personal information. Also, in this instance, the application does not meet data protection requirements, as there is no option to delete the account, especially if they no longer need it. 
+
+ 
+
+No password salt 
+
+The application uses SHA-256 to hash passwords, but it does not use salt. This means two users who have the same password would also have the same hash, so the attacker can easily identify commonly used passwords and gain authorised access. 
+
+ 
+
+ Unencrypted data file 
+
+The application stores student information in a data file that is not encrypted. This means that if an attacker gains access to the server or the file, they could potentially read students' financial information or use it. Encrypting the data file would provide additional protection and make the information harder to access without permission. 
+
+ 
+
+Problem with saving data at the same time  
+
+The application could have problems if two users save their information at the same time. This is because each save reads the whole data file and then writes the updated information back into it. As a result, one user's changes could overwrite another user's changes, causing important information to be lost. 
+
+Security Strength 
+
+Password hashing. 
+
+The application also has few security features which helps keeping the students information safe. One of these is password hashing. This means passwords are not stored directly in their original form. Instead, they are turned into a hash using SHA-256. Hash makes it difficult to read, as it's scrambled code, which means it cannot be reversed to reveal the original password, so websites can safely store it in a database without keeping your actual password. 
+
+ 
+
+Error message 
+
+The application is made to make sure the login page shows the same error message if either the username or password is incorrect. This is important because it makes it harder for someone to work out which usernames are registered on the application. If they know the username is wrong, they could easily find out the password. 
+
+ 
+
+Input Validation 
+
+Input validation is another feature added to the application. It checks the information students enter, such as amounts, dates, categories and notes. This helps prevent incorrect information from being entered and reduces the chance of problems occurring when using the application. 
+
+ 
+
+Students access 
+
+Students can only access their own spending information after logging in. This helps keep their personal records private and prevents other students from viewing information that does not belong to them. 
+
+ 
+
+HTTPS protection 
+
+The application uses HTTPS, which helps protect information when it is being transferred between the browser and the server. 
+
+ 
+
+GitHub 
+
+The files are not included in GitHub commits, which helps prevent students' spending information from accidentally being uploaded to our public GitHub repository. 
+
+  
+
+Law 
+
+The GDPR applies to the application as it stores student's usernames and spending records, which counts as personal data so the application must follow data protection laws when collecting and storing this information. Under this law, the organisation should only collect the personal information they actually need for their purpose, which the application complies. The application follows this principle by only requesting students for a username and password rather than collecting extra information such as their real name, email address or bank details. 
+
+However, one of the requirements that is missing is the right to erasure. Students can request the deletion of their personal data in certain circumstances. The application does not appear to have a feature that allows students to request the deletion of their information. To improve this, the application should include an option to delete an account and its associated personal data, as well as a way for students to request deletion. If the company fails to meet DPR requirements, it could face legal action.  
+
+GDPR requires processing personal data securely using appropriate technical and organisational measures. Under ICO law, organisations must protect against unauthorised access, loss, or damage. The application already has some security measures, such as password hashing, HTTPS, etc. The GDPR law also includes data protection, which requires companies to design measure to implement data protection principles effectively and integrate necessary safeguards into the processing. These measures should be considered from the beginning of the application development process rather than adding them later. GDPR requires a level of 'appropriate' security when handling personal data. This means organisations need to consider how sensitive the information is, the possible risks, and the cost of putting security measures in place, so the measures should be chosen based on the type of data being stored and how it is used. 
+
+ 
+
+What needs to be done: 
+
+To make the application more secure and protect students' information, there are several improvements that could be made: 
+
+One of the most important changes would be to use salt and a slower password hashing method instead of relying on SHA-256. This would make it harder for someone to crack passwords if the database was accessed by an unauthorised person. 
+
+Another improvement that could be made is to add short account lockout after five incorrect login attempts. This would help prevent someone from repeatedly guessing a student's password. We would also block common and easily guessed passwords to encourage students to create stronger passwords.  
+
+The application will also add an option where the student can use a button to delete their account so students can request the removal of their personal information. This would help the application meet GDPR requirements and give students more control over their data. 
+
+Finally, we would improve how the application stores information by using a proper database with encryption to protect the stored data. This would help reduce the risk of students' information being exposed if someone gained unauthorised access. 
+
+Some weaknesses may worry most students, as well as the possibility of someone accessing their account and seeing their spending information. This could affect their privacy and make them lose trust in the application. This is why the team will make those changes to achieve better security. 
+
+Mainly, the application could not fix everything because this is the first application the team created, and the team had limited time to develop and test everything properly. Streamlit's free is used to host the application, which has limitations compared with a more advanced hosting service. Because of this, the team focused on the main features and security measures that could realistically implement. However, these improvements could be considered for a future version of the application. 
+
+ 
+ 
+
+References 
+
+https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/ 
+
+https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts 
+
+https://www.legislation.gov.uk/eur/2016/679/article/32
