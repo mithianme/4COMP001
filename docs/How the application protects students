@@ -103,12 +103,7 @@ Some weaknesses may worry most students, as well as the possibility of someone a
 Mainly, the application could not fix everything because this is the first application the team created, and the team had limited time to develop and test everything properly. Streamlit's free is used to host the application, which has limitations compared with a more advanced hosting service. Because of this, the team focused on the main features and security measures that could realistically implement. However, these improvements could be considered for a future version of the application. 
 
  
- 
 
-References 
+Code 
 
-https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/ 
-
-https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/protect-your-accounts 
-
-https://www.legislation.gov.uk/eur/2016/679/article/32
+The code was difficult to follow at first because it did not have comments explaining what each section does. Docstrings were included to describe the purpose of some functions, adding more comments throughout the code would make it easier to understand. The code is organised into separate sections, such as login, adding spending and setting a weekly budget, which makes it easier to manage. The user interface is user-friendly, with clear buttons, forms and menus that make it simple for students to navigate and use the application without technical knowledge. 
